@@ -1,0 +1,59 @@
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    environment:
+      POSTGRES_USER: vrmonitor
+      POSTGRES_PASSWORD: vrmonitor
+      POSTGRES_DB: vrmonitor
+    ports:
+      - "5432:5432"
+    volumes:
+      - vrmonitor_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vrmonitor"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build:
+      context: ../../apps/api
+    env_file:
+      - ../../apps/api/.env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "8000:8000"
+    volumes:
+      - vrmonitor_reports:/app/storage
+
+  agent:
+    build:
+      context: ../../agent
+    depends_on:
+      - api
+    volumes:
+      - ../../agent/config.yaml:/agent/config.yaml:ro
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ../../apps/web
+    environment:
+      NEXT_PUBLIC_API_URL: "http://10.36.170.111:8000"
+    depends_on:
+      - api
+    ports:
+      - "3000:3000"
+
+volumes:
+  vrmonitor_db:
+  vrmonitor_reports:

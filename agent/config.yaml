@@ -1,0 +1,17 @@
+api:
+  base_url: "http://api:8000"
+  service_token: "itk_3A7mY9pQ5vN2LxK8RbE4HsW1UcF6ZjT0DnGpMvQx79KaLe"
+
+poll_interval_seconds: 10
+
+# hostname must match the "hostname" field of a server already registered via
+# POST /api/v1/servers — the collector does not auto-register servers.
+servers:
+  - hostname: "atibrasil-srv-10-36-100-7"
+    exporter_url: "http://10.36.100.7:9182/metrics"
+    type: "windows_exporter"
+
+  - hostname: "atibrasil-srv-10-36-100-8"
+    exporter_url: "http://10.36.100.8:9182/metrics"
+    type: "windows_exporter"
+
