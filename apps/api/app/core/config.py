@@ -7,8 +7,8 @@ class Settings(BaseSettings):
     PROJECT_NAME: str = "VR Monitor API"
     DEBUG: bool = False
 
-    DATABASE_URL: str = "postgresql+asyncpg://vrmonitor:vrmonitor@localhost:5432/vrmonitor"
-    REDIS_URL: str = "redis://localhost:6379/0"
+    DATABASE_URL: str = "postgresql+asyncpg://vrmonitor:vrmonitor@10.36.170.111:5432/vrmonitor"
+    REDIS_URL: str = "redis://10.36.170.111:6379/0"
 
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"
@@ -29,7 +29,7 @@ class Settings(BaseSettings):
 
     REPORTS_DIR: str = "storage/reports"
 
-    # Comma-separated, e.g. "http://localhost:3000,http://192.168.1.10:3000"
+    # Comma-separated, e.g. "http://10.36.170.111:3000,http://192.168.1.10:3000"
     # (kept as a plain string instead of a JSON array — much less fragile to quote
     # correctly across different shells/editors, especially on Windows)
     CORS_ORIGINS: str = "http://10.36.170.111:3000"
